@@ -1,0 +1,186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #f0f4f8;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-wrapper {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    min-height: 640px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+}
+
+/* 화면 표시/숨김 제어 */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* 배지 및 타이틀 */
+.badge, .result-badge {
+    background: #e2e8f0;
+    color: #4a5568;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.title { font-size: 1.8rem; margin-bottom: 0.5rem; color: #1a202c; }
+.subtitle { color: #718096; font-size: 0.95rem; margin-bottom: 2rem; }
+
+/* 버튼 공통 */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: 0.2s;
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.primary-btn { background: #3182ce; color: white; }
+.primary-btn:hover { background: #2b6cb0; }
+.sub-btn { background: #edf2f7; color: #4a5568; }
+.sub-btn:hover { background: #e2e8f0; }
+
+/* 프로그래스 바 */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #edf2f7;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill { height: 100%; background: #3182ce; }
+.step1 { width: 20%; }
+.step2 { width: 40%; }
+.step3 { width: 60%; }
+.step4 { width: 80%; }
+.step5 { width: 100%; }
+
+.step-text { font-size: 0.85rem; color: #a0aec0; margin: 0.5rem 0 1.5rem; }
+.question { font-size: 1.2rem; margin-bottom: 2rem; word-break: keep-all; }
+
+/* 선택지 버튼 */
+.options { width: 100%; display: flex; flex-direction: column; gap: 0.8rem; }
+.option-btn {
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.2s;
+    text-align: center;
+    color: #2d3748;
+}
+.option-btn:hover { border-color: #3182ce; background: #ebf8ff; }
+
+.nav-btns { margin-top: 2rem; width: 100%; }
+
+/* 로딩 스피너 */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #edf2f7;
+    border-top: 5px solid #3182ce;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 3rem 0;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 결과 페이지 */
+.result-title { color: #2b6cb0; font-size: 1.8rem; }
+.info-card {
+    background: #f7fafc;
+    border-left: 4px solid #3182ce;
+    padding: 1rem;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 1rem;
+    border-radius: 0 8px 8px 0;
+}
+.info-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.info-card p { font-size: 0.9rem; color: #4a5568; }
+
+.chemistry-grid { display: flex; gap: 0.5rem; width: 100%; margin-bottom: 1rem; }
+.chem-box { flex: 1; padding: 0.8rem; border-radius: 8px; font-size: 0.85rem; }
+.chem-box.good { background: #f0fff4; color: #276749; }
+.chem-box.bad { background: #fff5f5; color: #9b2c2c; }
+
+.action-area { width: 100%; display: flex; gap: 0.5rem; }
+
+/* 모든 유형 보기 토글 영역 */
+.all-types-container {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #f7fafc;
+    border-radius: 8px;
+    text-align: left;
+    width: 100%;
+}
+
+.all-types-title { font-size: 1rem; margin-bottom: 0.8rem; color: #2d3748; }
+.type-item { font-size: 0.85rem; color: #4a5568; margin-bottom: 0.5rem; line-height: 1.4; }
+
+/* 하단 작성 정보 */
+.footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1rem;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: #a0aec0;
+    width: 100%;
+}
+
+/* 모달 팝업 */
+.modal {
+    display: none;
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.modal-content {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+}
